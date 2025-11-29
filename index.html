@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ABC fitness — Tu Mejor Versión</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div id="app" class="app-root">
+    <aside id="sidebar" class="sidebar">
+      <div class="brand">
+      <img src="imagenes/logo.jpeg" alt="Logo ABCfitness" style="width: 50px; height: 50px; margin-right: 10px; vertical-align: middle;">
+        <h2>ABCfitness</h2>
+      </div>
+      <nav>
+        <button class="nav-btn" data-view="home"><i class="fas fa-home"></i> Inicio</button>
+        <button class="nav-btn" data-view="dashboard"><i class="fas fa-chart-line"></i> Panel</button> 
+        <button class="nav-btn" data-view="gyms"><i class="fas fa-dumbbell"></i> Gimnasios</button>
+        <button class="nav-btn" data-view="instructors"><i class="fas fa-users"></i> Instructores</button>
+        <button class="nav-btn" data-view="messages"><i class="fas fa-comments"></i> Mensajes</button>
+        <button class="nav-btn" data-view="profile"><i class="fas fa-user"></i> Rendimiento</button>
+      </nav>
+      <div class="sidebar-footer">
+        <small>ABC fitness • v1.1</small>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="header">
+        <div id="header-left">
+          <button id="menu-toggle" class="icon-btn"><i class="fas fa-bars"></i></button>
+          <h1 id="page-title">Bienvenido</h1>
+        </div>
+        <div id="header-right">
+          <span id="user-badge" class="user-badge">Invitado</span>
+          <button id="logout-btn" class="btn ghost hidden"><i class="fas fa-sign-out-alt"></i> Salir</button>
+        </div>
+      </header>
+
+      <section id="views" class="views">
+        <section id="view-home" class="view active view-home">
+          <div class="hero card hero-section">
+            <div class="hero-content">
+              <h2>Bienvenido a ABC fitness</h2>
+              <p>Tu plataforma integral para alcanzar tus metas de fitness. ¡Entrena más inteligente, vive más saludable!</p>
+              <div class="hero-actions">
+                <button class="btn primary" id="open-login"><i class="fas fa-sign-in-alt"></i> Iniciar sesión</button>
+                <button class="btn outline" id="open-register"><i class="fas fa-user-plus"></i> Registrarse</button>
+              </div>
+            </div>
+            <div class="hero-image">
+              <img src="imagenes/modelo.jpeg" alt="Persona entrenando en ABCfitness">
+            </div>
+          </div>
+          <div class="cards grid">
+            <div class="card feature-card">
+              <i class="fas fa-layer-group icon-large"></i>
+              <h3>Diseño Intuitivo</h3>
+              <p>Interfaz limpia y fácil de usar para una experiencia sin igual.</p>
+            </div>
+            <div class="card feature-card">
+              <i class="fas fa-cogs icon-large"></i>
+              <h3>Gestión Completa</h3>
+              <p>Administra gimnasios, instructores y rutinas de forma eficiente.</p>
+            </div>
+            <div class="card feature-card">
+              <i class="fas fa-chart-pie icon-large"></i>
+              <h3>Progreso Visual</h3>
+              <p>Gráficas claras y chat con instructores para tu evolución.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-dashboard" class="view view-dashboard">
+          <div id="dashboard-content">
+            <h3>Panel de Control</h3>
+            <div id="role-specific-dashboard" class="grid">
+              </div>
+          </div>
+        </section>
+
+        <section id="view-gyms" class="view view-gyms">
+          <div class="card">
+            <div class="flex-between">
+              <h3>Gimnasios</h3>
+              <div>
+                <button class="btn primary" id="btn-add-gym"><i class="fas fa-plus"></i> Agregar</button>
+              </div>
+            </div>
+            <ul id="list-gyms" class="list"></ul>
+          </div>
+        </section>
+
+        <section id="view-instructors" class="view view-instructors">
+          <div class="card">
+            <div class="flex-between">
+              <h3>Instructores y Rutinas</h3>
+              <div>
+                <button class="btn primary" id="btn-add-inst"><i class="fas fa-user-plus"></i> Agregar</button>
+              </div>
+            </div>
+            <ul id="list-instructors" class="list"></ul>
+          </div>
+        </section>
+
+        <section id="view-messages" class="view view-messages">
+          <div class="card chat-panel">
+            <div class="contacts" id="chat-contacts"></div>
+            <div class="chat" id="chat-area">
+              <div id="chat-messages" class="chat-messages"></div>
+              <form id="chat-form" class="chat-form">
+                <input id="chat-input" placeholder="Escribe un mensaje..." autocomplete="off"/>
+                <button class="btn primary" type="submit"><i class="fas fa-paper-plane"></i> Enviar</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-profile" class="view view-profile">
+          <div class="card">
+            <h3>Perfil y Rendimiento</h3>
+            <div id="profile-content">
+                </div>
+          </div>
+          <div class="card analytics" style="margin-top: 20px;">
+            <h3>Progreso de Peso (Gráfica)</h3>
+            <canvas id="chart-weight" height="150"></canvas>
+            <p id="summary-text" class="small" style="text-align: center; margin-top: 10px;">Sin datos aún.</p>
+          </div>
+        </section>
+      </section>
+
+      <footer class="footer">
+        <p>Agradecemos tu confianza en ABC fitness. ¡Trabajemos juntos para alcanzar tus metas!</p>
+        <small>&copy; 2025 ABC fitness. Todos los derechos reservados.LUIS LEONARDO DE LA CRUZ TREJO</small>
+      </footer>
+    </main>
+  </div>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card card">
+      <button id="modal-close" class="btn ghost small modal-close-btn"><i class="fas fa-times"></i></button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <template id="tpl-gym-item">
+    <li class="list-item flex-between">
+      <div>
+        <strong class="gym-name"></strong>
+        <div class="small gym-address"></div>
+      </div>
+      <div class="actions">
+        <button class="btn outline small btn-edit-gym"><i class="fas fa-edit"></i> Editar</button>
+        <button class="btn ghost small btn-delete-gym"><i class="fas fa-trash-alt"></i> Eliminar</button>
+      </div>
+    </li>
+  </template>
+
+  <template id="tpl-inst-item">
+    <li class="list-item flex-between">
+      <div>
+        <strong class="inst-name"></strong>
+        <div class="small inst-spec"></div>
+      </div>
+      <div class="actions">
+        <button class="btn outline small btn-view-routines"><i class="fas fa-list-alt"></i> Rutinas</button>
+        <button class="btn outline small btn-edit-inst"><i class="fas fa-edit"></i> Editar</button>
+        <button class="btn ghost small btn-delete-inst"><i class="fas fa-trash-alt"></i> Eliminar</button>
+      </div>
+    </li>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

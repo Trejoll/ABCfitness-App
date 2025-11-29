@@ -1,0 +1,625 @@
+:root{
+  --primary-green: #00913f; /* Verde principal de FitPro */
+  --light-green: #e6ffe6;   /* Verde muy claro para fondos sutiles */
+  --dark-green: #007a34;    /* Verde oscuro para hover/activos */
+  --background-light: #f8f9fa; /* Fondo general de la app */
+  --background-dark: #e9ecef; /* Fondo secundario o para secciones */
+  --card-background: #ffffff; /* Fondo de tarjetas */
+  --text-primary: #212529;   /* Texto principal */
+  --text-secondary: #6c757d; /* Texto secundario, descripciones */
+  --border-color: #dee2e6;   /* Bordes de elementos */
+  --shadow-light: rgba(0, 0, 0, 0.05); /* Sombra ligera para tarjetas */
+  --shadow-medium: rgba(0, 0, 0, 0.1); /* Sombra para modales */
+  --font-family: 'Inter', system-ui, Arial, sans-serif;
+}
+
+/* Base global */
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:var(--font-family);
+  background:var(--background-light);
+  color:var(--text-primary);
+  -webkit-font-smoothing:antialiased;
+  line-height:1.6;
+}
+body.modal-open{overflow:hidden} /* Bloquea el scroll del body */
+
+/* Contenedor principal de la aplicación */
+.app-root{
+  display:flex;
+  min-height:100vh;
+  box-shadow:0 0 20px var(--shadow-light);
+  border-radius:12px;
+  overflow:hidden;
+}
+
+/* Sidebar (Barra de navegación lateral) */
+.sidebar{
+  width:280px;
+  background:linear-gradient(180deg, var(--card-background), var(--light-green));
+  padding:25px 20px;
+  border-right:1px solid var(--border-color);
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+  flex-shrink:0; /* Previene que la sidebar se comprima */
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:15px;
+}
+.brand-logo{
+  width:40px;
+  height:40px;
+  border-radius:8px;
+  object-fit:cover;
+}
+.brand h2{
+  color:var(--primary-green);
+  margin:0;
+  font-size:24px;
+  font-weight:700;
+}
+.sidebar nav{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.nav-btn{
+  background:transparent;
+  border:none;
+  padding:12px 15px;
+  text-align:left;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:500;
+  color:var(--text-secondary);
+  display:flex;
+  align-items:center;
+  gap:12px;
+  transition:all 0.2s ease-in-out;
+}
+.nav-btn i{
+  font-size:16px;
+  color:var(--primary-green);
+  transition:color 0.2s ease-in-out;
+}
+.nav-btn:hover{
+  background:var(--light-green);
+  color:var(--text-primary);
+}
+.nav-btn.active{
+  background:var(--primary-green);
+  color:white;
+  font-weight:600;
+  box-shadow:0 4px 10px rgba(0,145,63,0.2);
+}
+.nav-btn.active i{
+  color:white;
+}
+.sidebar-footer{
+  margin-top:auto; /* Empuja el footer hacia abajo */
+  padding-top:20px;
+  border-top:1px solid var(--border-color);
+  color:var(--text-secondary);
+  font-size:12px;
+  text-align:center;
+}
+
+/* Contenido principal */
+.main{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  background:var(--background-light);
+}
+
+/* Header (Encabezado superior) */
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 25px;
+  border-bottom:1px solid var(--border-color);
+  background:var(--card-background);
+  box-shadow:0 2px 5px var(--shadow-light);
+  z-index:10;
+}
+#header-left{
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+.header h1{
+  margin:0;
+  font-size:20px;
+  font-weight:600;
+  color:var(--text-primary);
+}
+.icon-btn{
+  background:transparent;
+  border:none;
+  font-size:20px;
+  cursor:pointer;
+  color:var(--text-secondary);
+  transition:color 0.2s;
+}
+.icon-btn:hover{
+  color:var(--primary-green);
+}
+.user-badge{
+  background:var(--background-dark);
+  border-radius:20px;
+  padding:8px 15px;
+  border:1px solid var(--border-color);
+  margin-right:10px;
+  font-size:14px;
+  color:var(--text-secondary);
+  font-weight:500;
+}
+#logout-btn{
+  color:var(--text-secondary);
+}
+
+/* Vistas */
+.views{
+  padding:25px;
+  flex:1;
+  overflow-y:auto; /* Permite scroll solo en la sección de contenido */
+}
+.view{
+  display:none;
+}
+.view.active{
+  display:block;
+}
+.view h3{
+  font-size:24px;
+  font-weight:700;
+  color:var(--text-primary);
+  margin-bottom:20px;
+}
+
+/* Layout de tarjetas */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:20px;
+}
+.card{
+  background:var(--card-background);
+  border-radius:15px;
+  padding:25px;
+  box-shadow:0 8px 20px var(--shadow-light);
+  transition:transform 0.2s ease-in-out;
+}
+.card:hover{
+    transform:translateY(-3px);
+}
+.card h3{
+    color:var(--primary-green);
+    font-size:20px;
+    margin-top:0;
+    margin-bottom:10px;
+}
+.card p{
+    color:var(--text-secondary);
+    font-size:15px;
+}
+
+/* Hero Section (Home) */
+.hero-section{
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding: 30px;
+    background: linear-gradient(90deg, var(--card-background) 60%, var(--light-green) 100%);
+    margin-bottom: 25px;
+    overflow: hidden;
+}
+.hero-content{
+    flex: 1;
+    min-width: 300px;
+}
+.hero-content h2{
+    font-size: 38px;
+    color: var(--primary-green);
+    margin-bottom: 15px;
+    line-height: 1.2;
+}
+.hero-content p{
+    font-size: 18px;
+    color: var(--text-primary);
+    margin-bottom: 25px;
+    max-width: 500px;
+}
+.hero-image{
+    flex: 0 0 400px; /* Tamaño fijo para la imagen */
+    height: 250px;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px var(--shadow-medium);
+}
+.hero-image img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Botones */
+.btn{
+  padding:12px 20px;
+  border-radius:10px;
+  border:none;
+  cursor:pointer;
+  font-weight:600;
+  transition:all 0.2s ease-in-out;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+.btn.primary{
+  background:var(--primary-green);
+  color:#fff;
+  box-shadow:0 4px 10px rgba(0,145,63,0.2);
+}
+.btn.primary:hover{
+  background:var(--dark-green);
+  transform:translateY(-1px);
+}
+.btn.outline{
+  background:transparent;
+  border:2px solid var(--primary-green);
+  color:var(--primary-green);
+}
+.btn.outline:hover{
+  background:var(--light-green);
+  transform:translateY(-1px);
+}
+.btn.ghost{
+  background:transparent;
+  border:0;
+  color:var(--text-secondary);
+}
+.btn.ghost:hover{
+  color:var(--primary-green);
+}
+.btn.small{
+  padding:8px 12px;
+  font-size:13px;
+  border-radius:8px;
+}
+.hero-actions{
+    display:flex;
+    gap:15px;
+}
+
+/* Feature Cards (Home) */
+.feature-card{
+    text-align:center;
+}
+.feature-card .icon-large{
+    font-size:48px;
+    color:var(--primary-green);
+    margin-bottom:15px;
+}
+.feature-card h3{
+    font-size:22px;
+}
+
+/* Listas (Gimnasios, Instructores) */
+.list{
+  list-style:none;
+  padding:0;
+  margin:20px 0 0 0;
+}
+.list-item{
+  padding:15px 20px;
+  border-radius:10px;
+  border:1px solid var(--border-color);
+  margin-bottom:12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:var(--card-background);
+  box-shadow:0 2px 8px var(--shadow-light);
+}
+.list-item:last-child{margin-bottom:0}
+.list-item strong{
+    color:var(--text-primary);
+    font-weight:600;
+    font-size:17px;
+}
+.list-item .small{
+    font-size:13px;
+    color:var(--text-secondary);
+}
+.list-item .actions{
+    display:flex;
+    gap:10px;
+}
+
+.flex-between{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.small{font-size:13px;color:var(--text-secondary)}
+
+/* Modal */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.5); /* Fondo más oscuro para enfoque */
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  z-index:100; /* Asegura que esté por encima de todo */
+  opacity:0;
+  visibility:hidden;
+  transition:opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+}
+.modal.active{
+  opacity:1;
+  visibility:visible;
+}
+.modal.hidden{
+    opacity:0;
+    visibility:hidden;
+}
+.modal-card{
+  width:100%;
+  max-width:550px; /* Ancho más contenido para modales */
+  position:relative;
+  padding:30px; /* Más padding para contenido */
+  transform:translateY(-20px);
+  transition:transform 0.3s ease-in-out;
+}
+.modal.active .modal-card{
+    transform:translateY(0);
+}
+.modal-close-btn{
+    position:absolute;
+    top:15px;
+    right:15px;
+    font-size:18px;
+    color:var(--text-secondary);
+}
+.modal-close-btn:hover{
+    color:var(--primary-green);
+}
+
+/* Form inputs */
+input[type="text"], input[type="email"], input[type="password"], input[type="number"], textarea, select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-family: var(--font-family);
+  font-size: 15px;
+  color: var(--text-primary);
+  background-color: var(--background-light);
+  transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: var(--primary-green);
+  box-shadow: 0 0 0 3px rgba(0, 145, 63, 0.1);
+  outline: none;
+}
+textarea{
+    min-height:80px;
+    resize:vertical;
+}
+
+/* Chat Panel */
+.chat-panel{
+  display:flex;
+  gap:20px;
+  align-items:stretch;
+  height:calc(100vh - 180px); /* Ajusta la altura del chat */
+  min-height:500px;
+  padding:20px; /* Padding interno */
+}
+.contacts{
+  width:280px;
+  min-width:200px;
+  border-right:1px solid var(--border-color);
+  padding-right:20px;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.chat{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+}
+.chat h4#chat-contact-title{
+    color:var(--primary-green);
+    margin-bottom:15px;
+    font-size:20px;
+}
+.chat-messages{
+  flex:1;
+  overflow-y:auto;
+  padding:15px;
+  border:1px solid var(--border-color);
+  border-radius:10px;
+  margin-bottom:15px;
+  background:var(--background-light);
+  display:flex;
+  flex-direction:column;
+  gap:10px; /* Espacio entre mensajes */
+}
+.chat-messages .card{
+    max-width:75%;
+    padding:10px 15px;
+    border-radius:15px;
+    box-shadow:none;
+    margin:0;
+}
+.chat-messages div[style*="text-align:right"] .card{
+    background:var(--primary-green);
+    color:white;
+    border-bottom-right-radius:5px;
+}
+.chat-messages div[style*="text-align:left"] .card{
+    background:var(--background-dark);
+    color:var(--text-primary);
+    border-bottom-left-radius:5px;
+}
+.chat-form{
+  display:flex;
+  gap:10px;
+  padding-top:10px;
+}
+.chat-form input{
+    border-radius:20px;
+    padding-left:15px;
+}
+.chat-form button{
+    border-radius:20px;
+}
+.chat-form.hidden{display:none}
+
+/* Dashboard Atleta Cards */
+.athlete-card{
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    align-items:center;
+    padding:40px 20px;
+    text-align:center;
+    cursor:pointer;
+    background:var(--card-background);
+    border:1px solid var(--border-color);
+    box-shadow:0 5px 15px var(--shadow-light);
+}
+.athlete-card h3{
+    color:var(--primary-green);
+    margin-bottom:10px;
+}
+.athlete-card p{
+    color:var(--text-secondary);
+    font-size:15px;
+    margin-bottom:20px;
+}
+.athlete-card .btn{
+    margin-top:auto; /* Asegura que el botón esté al final */
+}
+
+/* Gráficos */
+.card.analytics{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+canvas#chart-weight{
+    max-height:300px;
+    width:100% !important;
+    height:auto !important;
+}
+
+/* Footer de la página principal */
+.footer{
+  padding:20px 25px;
+  border-top:1px solid var(--border-color);
+  text-align:center;
+  color:var(--text-secondary);
+  font-size:14px;
+  background:var(--card-background);
+}
+.footer p{
+    margin-bottom:5px;
+    color:var(--text-primary);
+    font-weight:500;
+}
+
+/* Clases de utilidad */
+.hidden{display:none !important}
+
+/* Responsive Design */
+@media (max-width:992px){
+  .app-root{
+    box-shadow:none;
+    border-radius:0;
+  }
+  .sidebar{
+    position:fixed;
+    z-index:50;
+    height:100vh;
+    width:260px;
+    transform:translateX(0);
+    transition:transform 0.3s ease-out;
+    box-shadow:2px 0 10px var(--shadow-medium);
+  }
+  .sidebar.hidden-mobile{
+    transform:translateX(-100%);
+  }
+  .header{
+      padding:15px 20px;
+  }
+  #header-left{
+      gap:10px;
+  }
+  .header h1{
+      font-size:18px;
+  }
+  .views{
+      padding:15px;
+  }
+  .hero-section{
+      flex-direction:column;
+      text-align:center;
+      padding:25px;
+  }
+  .hero-content h2{
+      font-size:32px;
+  }
+  .hero-content p{
+      font-size:16px;
+  }
+  .hero-image{
+      width:100%;
+      height:200px;
+      margin-top:20px;
+      flex:none; /* Remover tamaño fijo para móvil */
+  }
+  .hero-actions{
+      flex-direction:column;
+      gap:10px;
+  }
+  .hero-actions .btn{
+      width:100%;
+  }
+
+  /* Chat responsivo */
+  .chat-panel{
+    flex-direction:column;
+    height:auto;
+    min-height:unset;
+    padding:15px;
+  }
+  .contacts{
+    width:100%;
+    border-right:none;
+    border-bottom:1px solid var(--border-color);
+    padding-right:0;
+    padding-bottom:15px;
+    margin-bottom:15px;
+    max-height:180px; /* Limita la altura de contactos */
+  }
+  .chat-messages{
+    height:300px; /* Altura fija para mensajes en móvil */
+  }
+}
+
+@media (min-width:993px){
+    #menu-toggle{display:none}
+}
